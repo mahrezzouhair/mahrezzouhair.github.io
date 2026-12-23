@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التسجيل / الدخول — زهير محرز</title>
+<meta name="description" content="أنشئ حسابك أو ادخل لحسابك لمتابعة دورات زهير محرز.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+:root{--dark:#0A120F;--neon:#1ED760}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,system-ui,sans-serif;background:#FBFDFB;color:#14201A;line-height:1.8}
+a{color:#15803D;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{font-weight:900;font-size:1.15rem;color:#14201A}
+.card{background:#fff;border:1.5px solid #B7C9BD;border-radius:18px;padding:26px;margin:0;box-shadow:0 10px 30px rgba(10,40,25,.08)}
+h1{font-size:1.6rem;margin:0 0 6px}
+.note{color:#5B6B62;font-size:.95rem;margin:0 0 18px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{flex:1;padding:10px;border-radius:999px;border:1.5px solid #9DB8A8;background:#F4FAF5;color:#14201A;font-family:inherit;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--neon);color:#06280F;border-color:var(--neon)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:2px solid #9DB8A8;background:#fff;color:#14201A;font-family:inherit;font-size:1rem}
+input::placeholder{color:#7C9A88}
+input:focus{outline:none;border-color:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+button.primary{width:100%;margin-top:18px;padding:13px;border:0;border-radius:999px;background:var(--neon);color:#06280F;font-family:inherit;font-weight:900;font-size:1.05rem;cursor:pointer}
+button.ghost{background:#fff;border:1.5px solid #9DB8A8;color:#14201A;border-radius:999px;padding:10px 20px;font-family:inherit;font-weight:800;cursor:pointer}
+button.gbtn{width:100%;padding:12px;border:1px solid #DADCE0;border-radius:999px;background:#fff;color:#1F1F1F;font-family:inherit;font-weight:600;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+button.gbtn:hover{background:#F8F9FA}
+button.gbtn svg{width:20px;height:20px;flex:none}
+.or{display:flex;align-items:center;gap:10px;color:#7C9A88;font-size:.85rem;margin:16px 0 4px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#B7C9BD}
+.alert{border:1.5px solid #EBD9A0;background:#FFFBEF;border-radius:12px;padding:12px 14px;font-weight:800;font-size:.95rem;margin:0 0 14px;color:#5B4A12}
+.msg{margin-top:14px;font-weight:700}
+.msg .err{color:#B91C1C}
+.msg .ok{color:#15803D}
+.foot{border-top:1px solid #B7C9BD;padding:20px 0 40px;color:#5B6B62;font-size:.85rem;text-align:center}
+.auth-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:stretch;margin:22px 0 50px}
+.visual-col{padding:10px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.visual-art{width:min(460px,100%)}
+.visual-art img{width:100%;height:auto;display:block}
+.visual-col h2{font-size:1.35rem;margin:18px 0 6px;color:#14201A}
+.visual-col p{color:#5B6B62;margin:0 0 16px}
+.visual-tags{color:#5B6B62;font-weight:700;margin:0}
+.form-col{min-width:0}
+@media (max-width:900px){.auth-grid{grid-template-columns:1fr}.visual-art{width:min(340px,90%)}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="logo">زهير محرز</span>
+    <a href="index.html">← الرئيسية</a>
+  </div>
+  <div class="auth-grid">
+    <div class="visual-col">
+      <div class="visual-art"><img src="assets/register-hero.png" alt="الصحة والوقاية"></div>
+      <h2>تعلّم من ممارس وباحث، ماشي من مُنظِّر</h2>
+      <p>حساب واحد لدوراتك وأدواتك الصحية - بالدارجة، وبخطوات بسيطة.</p>
+      <p class="visual-tags">🎓 دورات &nbsp;•&nbsp; 🧰 أدوات صحية &nbsp;•&nbsp; 📜 شهادة</p>
+    </div>
+    <div class="form-col">
+  <div class="card" id="auth-card">
+    <h1>التسجيل / الدخول</h1>
+    <p class="note">حساب واحد يفتح ليك كلشي: سجّل دابا، والدورة ديالك غادي تبان ليك في «دوراتي» ملي تتفعّل.</p>
+    <button class="gbtn" id="btn-google"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg><span>Sign in with Google</span></button>
+    <div class="or">أو بالإيميل</div>
+    <div class="tabs">
+      <button id="tab-login" class="on">دخول</button>
+      <button id="tab-signup">تسجيل جديد</button>
+    </div>
+    <div id="form-login">
+      <label>الإيميل</label>
+      <input type="email" id="l-email" placeholder="name@email.com" dir="ltr" style="text-align:left">
+      <label>كلمة السر</label>
+      <input type="password" id="l-pass" placeholder="••••••••">
+      <button class="primary" id="btn-login">دخول</button>
+      <div style="text-align:center;margin-top:10px"><button class="ghost" id="btn-forgot">نسيت كلمة السر؟</button></div>
+    </div>
+    <div id="form-signup" style="display:none">
+      <div class="alert">⚠️ تنبيه مهم: الاسم الكامل خاصو يكون صحيح وبالعربية، حيت هو اللي غادي يبان في الشهادة ديالك. تأكد منو مزيان قبل ما تكمل.</div>
+      <label>الاسم الكامل</label>
+      <input type="text" id="s-name" placeholder="مثال: أحمد العلوي">
+      <label>الإيميل</label>
+      <input type="email" id="s-email" placeholder="name@email.com" dir="ltr" style="text-align:left">
+      <label>رقم الهاتف المحمول</label>
+      <input type="tel" id="s-phone" placeholder="06XXXXXXXX" dir="ltr" style="text-align:left">
+      <label>كلمة السر (6 حروف على الأقل)</label>
+      <input type="password" id="s-pass" placeholder="••••••••">
+      <button class="primary" id="btn-signup">إنشاء الحساب</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="card" id="name-card" style="display:none">
+    <h1>خطوة أخيرة: اسمك للشهادة</h1>
+    <div class="alert">⚠️ تنبيه مهم: الاسم الكامل خاصو يكون صحيح وبالعربية، حيت هو اللي غادي يبان في الشهادة ديالك. تأكد منو مزيان قبل ما تحفظ.</div>
+    <label>الاسم الكامل بالعربية</label>
+    <input type="text" id="g-name" placeholder="مثال: أحمد العلوي">
+    <button class="primary" id="btn-save-name">حفظ الاسم وإكمال التسجيل</button>
+    <div class="msg" id="g-msg"></div>
+  </div>
+  <div class="card" id="done-card" style="display:none">
+    <h1>مرحباً 👋</h1>
+    <p class="note" id="who"></p>
+    <p class="note">دوراتك وتقدمك كاينين في «دوراتي». التفعيل كيتم بعد التأكد من الأداء.</p>
+    <p class="note" id="done-resume-note" style="display:none">عندك تسجيل معلق في دورة — كمّل من هنا.</p>
+    <a href="my-courses.html" id="done-link"><button class="primary" style="margin-top:6px" id="done-btn">دوراتي ←</button></a>
+    <div style="text-align:center;margin-top:14px"><button class="ghost" id="btn-logout">خروج</button></div>
+  </div>
+    </div>
+  </div>
+  <div class="foot">© 2026 زهير محرز — جميع الحقوق محفوظة ·</div>
+</div>
+<script>
+(function(){
+var firebaseConfig = {
+  apiKey: "AIzaSyClqrivuAchdsapjqcvwQnUq6Wz2po6_kg",
+  authDomain: "hijama-tracker.firebaseapp.com",
+  projectId: "hijama-tracker",
+  storageBucket: "hijama-tracker.firebasestorage.app",
+  messagingSenderId: "862559400219",
+  appId: "1:862559400219:web:7302f2cee9f80fb5e263be"
+};
+firebase.initializeApp(firebaseConfig);
+var auth = firebase.auth(), db = firebase.firestore();
+function $(id){ return document.getElementById(id); }
+function showMsg(html, ok){
+  $('msg').innerHTML = '<span class="' + (ok ? 'ok' : 'err') + '">' + html + '</span>';
+}
+function errText(e){
+  var map = {
+    'auth/email-already-in-use': 'هاد الإيميل مسجل من قبل — دخل بيه من تبويب الدخول.',
+    'auth/weak-password': 'كلمة السر خاصها 6 حروف على الأقل.',
+    'auth/invalid-email': 'الإيميل غير صحيح.',
+    'auth/user-not-found': 'الإيميل أو كلمة السر غير صحيحة.',
+    'auth/wrong-password': 'الإيميل أو كلمة السر غير صحيحة.',
+    'auth/invalid-credential': 'الإيميل أو كلمة السر غير صحيحة.',
+    'auth/too-many-requests': 'محاولات كثيرة — حاول من بعد شوية.',
+    'auth/network-request-failed': 'مشكل في الاتصال — تحقق من الأنترنت وحاول من جديد.',
+    'auth/operation-not-allowed': 'تسجيل Google ما زال ما تفعلش في المشروع — حاول بالإيميل.',
+    'auth/popup-closed-by-user': 'تسدات نافذة Google قبل ما تكمل — حاول من جديد.',
+    'auth/cancelled-popup-request': 'نافذة Google تلغات — حاول من جديد.'
+  };
+  return map[e.code] || 'خطأ: ' + (e.message || 'غير معروف');
+}
+$('tab-login').addEventListener('click', function(){
+  $('tab-login').classList.add('on'); $('tab-signup').classList.remove('on');
+  $('form-login').style.display = ''; $('form-signup').style.display = 'none'; $('msg').innerHTML = '';
+});
+$('tab-signup').addEventListener('click', function(){
+  $('tab-signup').classList.add('on'); $('tab-login').classList.remove('on');
+  $('form-signup').style.display = ''; $('form-login').style.display = 'none'; $('msg').innerHTML = '';
+});
+$('btn-login').addEventListener('click', async function(){
+  var email = $('l-email').value.trim(), pass = $('l-pass').value;
+  if (!email || !pass) { showMsg('أدخل الإيميل وكلمة السر.'); return; }
+  try { await auth.signInWithEmailAndPassword(email, pass); }
+  catch (e) { showMsg(errText(e)); }
+});
+$('btn-forgot').addEventListener('click', async function(){
+  var email = $('l-email').value.trim();
+  if (!email) { showMsg('دخل الإيميل ديالك أولاً، من بعد ضغط على «نسيت كلمة السر؟».'); return; }
+  try {
+    auth.languageCode = 'ar';
+    await auth.sendPasswordResetEmail(email);
+    showMsg('إلا كان هاد الإيميل مسجل عندنا، غادي يوصلو رابط إعادة تعيين كلمة السر — قلب في صندوق الوارد (وحتى السبام).', true);
+  } catch (e) { showMsg(errText(e)); }
+});
+function normPhone(v){
+  var p = (v || '').replace(/[\s\-\.]/g, '');
+  if (p.indexOf('+212') === 0) p = '0' + p.slice(4);
+  else if (p.indexOf('212') === 0) p = '0' + p.slice(3);
+  return p;
+}
+$('btn-signup').addEventListener('click', async function(){
+  var name = $('s-name').value.trim(), email = $('s-email').value.trim(), pass = $('s-pass').value;
+  var phone = normPhone($('s-phone').value);
+  if (!name || !email || !pass || !phone) { showMsg('عمّر كل الخانات.'); return; }
+  if (!/^0[67]\d{8}$/.test(phone)) { showMsg('رقم الهاتف غير صحيح - مثال: 0664651301 (يبدأ بـ 06 أو 07).'); return; }
+  try {
+    var cred = await auth.createUserWithEmailAndPassword(email, pass);
+    await db.collection('users').doc(cred.user.uid).set({
+      email: email, name: name, phone: phone, role: 'pending',
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    showMsg('حسابك تسجل ✓ — دابا طلب الالتحاق بالدورة من «دوراتي».', true);
+  } catch (e) { showMsg(errText(e)); }
+});
+$('btn-google').addEventListener('click', async function(){
+  try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
+  catch (e) { showMsg(errText(e)); }
+});
+$('btn-save-name').addEventListener('click', async function(){
+  var user = auth.currentUser;
+  var name = $('g-name').value.trim();
+  if (!user) { $('g-msg').innerHTML = '<span class="err">انقطع الدخول — دخل من جديد.</span>'; return; }
+  if (!name) { $('g-msg').innerHTML = '<span class="err">كتب الاسم الكامل بالعربية.</span>'; return; }
+  try {
+    var udoc = await db.collection('users').doc(user.uid).get();
+    if (udoc.exists) {
+      // Merge only: an existing doc (e.g. the admin's) keeps its role,
+      // phone and original createdAt — only the missing name is added.
+      await db.collection('users').doc(user.uid).set({ name: name }, { merge: true });
+    } else {
+      await db.collection('users').doc(user.uid).set({
+        email: user.email, name: name, role: 'pending',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+    $('name-card').style.display = 'none';
+    $('done-card').style.display = '';
+    $('who').textContent = 'دخلت بـ ' + user.email;
+    updateDoneCard();
+  } catch (e) { $('g-msg').innerHTML = '<span class="err">' + errText(e) + '</span>'; }
+});
+// Resume a course enrollment started on courses.html: after login, the
+// done card points at my-courses with the course preselected (?auto=1
+// creates the enrollment if missing, then shows the confirmation page).
+(function () {
+  try {
+    var pc = new URLSearchParams(window.location.search).get('course');
+    if (pc && ['hijama', 'bone', 'acu'].indexOf(pc) >= 0) localStorage.setItem('pendingCourse', pc);
+  } catch (e) {}
+})();
+function updateDoneCard(){
+  var pc = null;
+  try { pc = localStorage.getItem('pendingCourse'); } catch (e) {}
+  if (pc && ['hijama', 'bone', 'acu'].indexOf(pc) >= 0) {
+    $('done-link').href = 'my-courses.html?course=' + pc + '&auto=1';
+    $('done-btn').textContent = 'إتمام التسجيل في الدورة ←';
+    $('done-resume-note').style.display = '';
+  } else {
+    $('done-link').href = 'my-courses.html';
+    $('done-btn').textContent = 'دوراتي ←';
+    $('done-resume-note').style.display = 'none';
+  }
+}
+$('btn-logout').addEventListener('click', function(){ auth.signOut(); });
+auth.onAuthStateChanged(async function(user){
+  if (user) {
+    // A user with no saved name — first-time Google sign-up, or an older
+    // doc created without a name — must confirm their full Arabic name
+    // (certificate name) before anything else. A saved name goes straight
+    // to the done card; existing docs are NEVER overwritten wholesale.
+    try {
+      var doc = await db.collection('users').doc(user.uid).get();
+      $('auth-card').style.display = 'none';
+      if (doc.exists && doc.data().name) {
+        $('name-card').style.display = 'none';
+        $('done-card').style.display = '';
+        $('who').textContent = 'دخلت بـ ' + user.email;
+        updateDoneCard();
+      } else {
+        $('done-card').style.display = 'none';
+        $('name-card').style.display = '';
+        if (user.displayName) $('g-name').value = user.displayName;
+      }
+    } catch (e) {
+      $('auth-card').style.display = 'none';
+      $('done-card').style.display = '';
+      $('who').textContent = 'دخلت بـ ' + user.email;
+      updateDoneCard();
+    }
+  } else {
+    $('auth-card').style.display = '';
+    $('done-card').style.display = 'none';
+    $('name-card').style.display = 'none';
+  }
+});
+})();
+</script>
+</body>
+</html>
