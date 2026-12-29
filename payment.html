@@ -4,335 +4,367 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الدفع والتفعيل — زهير محرز</title>
-<meta name="description" content="ادفع ثمن الدورة 499 درهم بتحويل بنكي لـ CIH Bank: الـRIB والـIBAN ديال المدرب في الصفحة، وصيفط الإيصال عبر واتساب — من CIH التفعيل ف الحين، ومن أي بنك آخر حتى يوصل التحويل.">
+<meta name="description" content="خلص ثمن الدورة 499 درهم: اختار الدورة، صايب حسابك، وخلص بـ PayPal ولا CIH Bank ولا تحويل بنكي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--dark:#0A120F;--neon:#1ED760}
 *{box-sizing:border-box}
-body{margin:0;font-family:Cairo,system-ui,sans-serif;background:#FBFDFB;color:#14201A;line-height:1.8}
-a{color:#15803D;text-decoration:none}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px;flex-wrap:wrap}
-.logo{font-weight:900;font-size:1.15rem;color:#14201A}
-.logo .mark{display:inline-block;background:var(--neon);color:#06280F;border-radius:8px;padding:0 8px;margin-left:6px}
-nav.main{display:flex;gap:18px;flex-wrap:wrap}
-nav.main a{color:#5B6B62;font-weight:700}
-nav.main a.active,nav.main a:hover{color:#14201A}
-.hero{padding:36px 0 6px;text-align:center}
-.hero h1{font-size:2.1rem;margin:0 0 8px}
-.hero p{color:#5B6B62;max-width:660px;margin:0 auto 8px}
-.hero .highlight{color:#14201A;font-weight:800}
-.card{background:#fff;border:1.5px solid #B7C9BD;border-radius:20px;padding:22px;margin:20px 0;box-shadow:0 10px 30px rgba(10,40,25,.08)}
-.card h2{font-size:1.3rem;margin:0 0 14px}
-.step{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px}
-.step .num{width:34px;height:34px;border-radius:50%;background:var(--neon);color:#06280F;font-weight:900;display:grid;place-items:center;flex-shrink:0;margin-top:2px}
-.step p{margin:0;color:#5B6B62}
-.step p b{color:#14201A}
-.banks{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
-.opt{background:#fff;border:2px solid #9DB8A8;border-radius:16px;padding:16px;cursor:pointer;text-align:center;font-family:inherit;color:#14201A;width:100%}
-.opt:hover{border-color:#5B6B62}
-.opt.selected{border-color:#0B3D2E;box-shadow:0 0 0 2px rgba(11,61,46,.25)}
-.opt .cname{font-weight:900;font-size:1.05rem}
-.opt .cmeta{color:#5B6B62;font-size:.9rem}
-.logo-tile{background:#fff;border:1px solid #E3EDE6;border-radius:12px;padding:12px;height:80px;display:grid;place-items:center;margin-bottom:10px;overflow:hidden}
-.logo-tile img{max-width:100%;max-height:56px;width:auto;height:auto;display:block}
-.logo-tile .generic{font-size:1.8rem}
-.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:900;font-size:.82rem;margin-top:6px}
-.badge.instant{background:#D9A441;color:#241A06}
-.badge.delayed{background:#E3EDE6;color:#5B6B62}
-.timing{color:#5B6B62;font-size:.92rem;margin:6px 0 0}
-.rib-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #E3EDE6;flex-wrap:wrap}
-.rib-row:first-of-type{border-top:0}
-.rib-row .lbl{color:#5B6B62}
-.rib-row .val{font-weight:900;color:#14201A;direction:ltr;text-align:left;word-break:break-all}
-.rib-row .val.amount{font-size:1.25rem;color:#15803D}
-.copy-btn{background:#F4FAF5;color:#14201A;border:1.5px solid #9DB8A8;border-radius:999px;padding:6px 14px;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;flex-shrink:0}
-.copy-btn:hover{border-color:#15803D}
-.copy-btn.done{background:var(--neon);color:#06280F;border-color:var(--neon)}
-#rib-card[hidden]{display:none}
-#rib-card{border-color:#D9A441;box-shadow:0 0 0 1px rgba(217,164,65,.35)}
-.qr-wrap{background:#fff;border-radius:16px;padding:16px;text-align:center;margin-top:16px}
-.qr-wrap img{width:200px;height:200px;max-width:70vw;display:block;margin:0 auto}
-.qr-wrap p{color:#33473A;font-size:.95rem;font-weight:700;margin:10px 0 0}
-.summary{background:#fff;border:1.5px solid #B7C9BD;border-radius:18px;padding:20px;margin:20px 0;box-shadow:0 10px 30px rgba(10,40,25,.08)}
-.summary .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #E3EDE6}
-.summary .row:first-child{border-top:0}
-.summary .row span{color:#5B6B62}
-.summary .row b{text-align:left}
-.wa{display:block;text-align:center;background:#25D366;color:#06280F;font-weight:900;border-radius:999px;padding:15px;font-size:1.12rem;margin:16px 0 8px}
-.wa:hover{filter:brightness(1.05)}
-.note{color:#5B6B62;font-size:.95rem;text-align:center;margin:0 0 8px}
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
-.trust div{background:#fff;border:1.5px solid #B7C9BD;border-radius:16px;padding:14px;text-align:center;font-weight:700;font-size:.95rem}
-.faq{margin:20px 0}
-.faq h3{margin:0 0 6px;font-size:1.05rem}
-.faq p{margin:0 0 16px;color:#5B6B62}
-.foot{border-top:1px solid #B7C9BD;padding:20px 0 40px;color:#5B6B62;font-size:.85rem;text-align:center}
-
-.chosen-course{display:flex;gap:16px;align-items:center}
-.chosen-course img{width:120px;height:90px;object-fit:cover;border-radius:14px;flex-shrink:0}
-.chosen-course .cname{font-weight:900;font-size:1.15rem}
-.chosen-course .cmeta{color:#5B6B62;font-size:.92rem}
-.chosen-course .cprice{font-weight:900;font-size:1.2rem;color:#0B3D2E;margin-top:4px}
-.chosen-course .chosen-badge{position:static;margin-inline-start:auto;flex-shrink:0}
-#no-course-card[hidden]{display:none}
-.chosen-badge{position:absolute;top:10px;inset-inline-start:10px;background:#0B3D2E;color:#fff;border-radius:999px;padding:4px 12px;font-weight:900;font-size:.85rem;z-index:2}
-.bank-select{position:relative}
-.bank-bar{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #9DB8A8;border-radius:14px;padding:12px 16px;font-family:inherit;font-size:1.05rem;font-weight:800;color:#14201A;cursor:pointer;text-align:start}
-.bank-bar .bank-bar-logo{display:grid;place-items:center;min-width:80px}
-.bank-bar .bank-bar-logo img{height:28px;max-width:90px;object-fit:contain;display:block}
-.bank-bar .bank-bar-logo .generic{font-size:1.4rem}
-.bank-bar .bank-bar-arrow{margin-inline-start:auto;color:#5B6B62;font-size:1.2rem}
-.bank-menu{position:absolute;top:calc(100% + 6px);inset-inline:0;background:#fff;border:2px solid #9DB8A8;border-radius:14px;overflow:hidden;z-index:10;box-shadow:0 14px 34px rgba(10,40,25,.16)}
-.bank-menu[hidden]{display:none}
-.bank-item{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:0;border-bottom:1px solid #E3EDE6;padding:12px 16px;font-family:inherit;font-size:1rem;font-weight:800;color:#14201A;cursor:pointer;text-align:start}
-.bank-item:last-child{border-bottom:0}
-.bank-item:hover{background:#F4FAF5}
-.bank-item img{height:26px;max-width:80px;object-fit:contain}
-.bank-item .bank-item-generic{font-size:1.3rem}
-.bank-item em{margin-inline-start:auto;font-style:normal;color:#5B6B62;font-size:.85rem;font-weight:700}
-.bank-item.selected{background:#E9F9EF}
-@media(max-width:720px){.trust{grid-template-columns:1fr}nav.main{display:none}.chosen-course{flex-wrap:wrap}.chosen-course img{width:100%;height:150px}.chosen-course .chosen-badge{margin-inline-start:0}}
+body{margin:0;font-family:Cairo,system-ui,sans-serif;background:#F5F7FA;color:#1B2A3A;line-height:1.7}
+a{color:#1565D8;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid #E2E8F0}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:1.15rem;color:#1B2A3A}
+.logo .mark{display:inline-block;background:#1ED760;color:#06280F;border-radius:8px;padding:0 8px;margin-left:6px}
+.secure{color:#33475B;font-weight:800}
+.help{color:#64748B;font-weight:700;font-size:.92rem}
+.stepsbar{background:#0B2A4A;color:#fff}
+.steps{display:flex;gap:8px;padding:14px 0;flex-wrap:wrap}
+.stepchip{flex:1;min-width:130px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:800;color:#C7D6E8}
+.stepchip .n{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:900;flex-shrink:0}
+.stepchip.active{background:#1565D8;color:#fff}
+.stepchip.active .n{background:#fff;color:#1565D8}
+.stepchip.done{background:rgba(30,215,96,.18);color:#B9F2CD}
+.stepchip.done .n{background:#1ED760;color:#06280F}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:24px;padding:28px 0 50px;align-items:start}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px;margin:0 0 20px;box-shadow:0 4px 18px rgba(11,42,74,.05)}
+.card h2{margin:0 0 6px;font-size:1.35rem}
+.card .sub{color:#64748B;margin:0 0 18px}
+.panel[hidden]{display:none}
+.course{display:flex;gap:16px;align-items:center;border:2px solid #E2E8F0;border-radius:14px;padding:14px;margin:0 0 12px;cursor:pointer;background:#fff;width:100%;font-family:inherit;text-align:start;color:#1B2A3A}
+.course.selected{border-color:#1565D8;box-shadow:0 0 0 2px rgba(21,101,216,.2)}
+.course img{width:110px;height:78px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.course .cname{font-weight:900;font-size:1.05rem}
+.course .cmeta{color:#64748B;font-size:.9rem}
+.course .cprice{margin-inline-start:auto;font-weight:900;font-size:1.15rem;color:#0B2A4A;white-space:nowrap}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid #B6C3D4;flex-shrink:0;display:grid;place-items:center}
+.selected>.radio,.method.selected .radio{border-color:#1565D8}
+.selected>.radio::after,.method.selected .radio::after{content:"";width:12px;height:12px;border-radius:50%;background:#1565D8}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input,select{width:100%;padding:12px 14px;border:1.5px solid #CBD5E1;border-radius:10px;font-family:inherit;font-size:1rem;background:#fff;color:#1B2A3A}
+input:focus,select:focus{outline:2px solid rgba(21,101,216,.35);border-color:#1565D8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.strength{height:8px;background:#E2E8F0;border-radius:99px;margin-top:8px;overflow:hidden}
+.strength i{display:block;height:100%;width:0;background:#E11D48;transition:width .25s}
+.hint{color:#64748B;font-size:.88rem;margin:6px 0 0}
+.btn{display:block;width:100%;text-align:center;background:#1565D8;color:#fff;border:0;border-radius:12px;padding:15px;font-family:inherit;font-weight:900;font-size:1.08rem;cursor:pointer;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:#fff;color:#1565D8;border:2px solid #1565D8}
+.btn.wa{background:#25D366;color:#06280F}
+.method{width:100%;display:flex;gap:14px;align-items:center;background:#fff;border:2px solid #E2E8F0;border-radius:14px;padding:16px;margin:0 0 12px;cursor:pointer;font-family:inherit;text-align:start;color:#1B2A3A}
+.method.selected{border-color:#1565D8;box-shadow:0 0 0 2px rgba(21,101,216,.2)}
+.method .mlogo{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:6px 10px;width:118px;height:50px;flex-shrink:0;display:grid;place-items:center;font-weight:900;color:#003087}
+.method .mlogo img{max-height:36px;max-width:104px;width:auto;height:auto;object-fit:contain;display:block}
+.method .mname{font-weight:900;font-size:1.05rem}
+.method .mdesc{color:#64748B;font-size:.92rem}
+.method .mtag{display:inline-block;background:#E8F1FD;color:#1565D8;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:900;margin-inline-start:6px}
+.group-label{font-weight:900;color:#475569;margin:20px 0 10px}
+.instructions{background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:18px;margin:-4px 0 16px}
+.instructions[hidden]{display:none}
+.instructions-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.rib-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #E2E8F0;flex-wrap:wrap}
+.rib-row .lbl{color:#64748B}
+.rib-row .val{font-weight:900;direction:ltr;text-align:left;word-break:break-all}
+.rib-row .val.amount{font-size:1.2rem;color:#1565D8}
+.copy-btn{background:#fff;color:#1565D8;border:1.5px solid #B6C3D4;border-radius:999px;padding:5px 14px;font-family:inherit;font-weight:800;font-size:.88rem;cursor:pointer;flex-shrink:0}
+.copy-btn.done{background:#1ED760;color:#06280F;border-color:#1ED760}
+.pending{color:#64748B;font-weight:700}
+.qr-wrap{text-align:center;margin-top:14px}
+.qr-wrap img{width:190px;height:190px;max-width:70vw;display:block;margin:0 auto;background:#fff;padding:8px;border-radius:12px;border:1px solid #E2E8F0}
+.qr-wrap p{font-weight:800;color:#33475B;margin:8px 0 0}
+.bank{border:1.5px solid #E2E8F0;border-radius:12px;margin:0 0 10px;overflow:hidden;background:#fff}
+.bank.selected{border-color:#16A34A;box-shadow:0 0 0 2px rgba(22,163,74,.18)}
+.bank-head{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:0;padding:12px 16px;font-family:inherit;font-weight:900;font-size:1rem;color:#1B2A3A;cursor:pointer;text-align:start}
+.bank-head img{max-height:34px;max-width:140px;width:auto;height:auto;object-fit:contain}
+.bank-head .check{color:#16A34A;font-weight:900}
+.bank-head .chev{margin-inline-start:auto;color:#64748B}
+.bank-body{padding:4px 16px 14px}
+.bank-body[hidden]{display:none}
+.summary{position:sticky;top:20px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(11,42,74,.05)}
+.summary h2{margin:0 0 14px;font-size:1.2rem}
+.summary .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #E2E8F0}
+.summary .row:first-of-type{border-top:0}
+.summary .row span{color:#64748B}
+.summary .row.total{font-size:1.15rem}
+.summary .row.total b{color:#0B2A4A}
+.summary .renew{color:#64748B;font-size:.9rem;margin:10px 0 0}
+.promo{display:flex;gap:8px;margin-top:14px}
+.promo input{flex:1}
+.promo button{background:#0B2A4A;color:#fff;border:0;border-radius:10px;padding:0 18px;font-family:inherit;font-weight:900;cursor:pointer}
+.methods-icons{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.methods-icons span{border:1px solid #E2E8F0;border-radius:8px;padding:4px 10px;font-weight:900;font-size:.85rem;color:#33475B;background:#F8FAFC}
+.checkline{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-weight:700}
+.checkline input{width:auto;margin-top:5px}
+.ref{background:#E8F1FD;border:1.5px dashed #1565D8;border-radius:12px;padding:16px;text-align:center;font-weight:900;font-size:1.2rem;color:#0B2A4A;direction:ltr}
+.foot{border-top:1px solid #E2E8F0;padding:20px 0 40px;color:#64748B;font-size:.88rem;text-align:center;background:#fff}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.summary{position:static;order:2}.grid2{grid-template-columns:1fr}.course img{width:84px;height:64px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <a class="logo" href="index.html"><span class="mark">ز</span>زهير محرز</a>
-    <nav class="main">
-      <a href="index.html">الرئيسية</a>
-      <a href="courses.html">الدورات</a>
-      <a href="my-courses.html">دوراتي</a>
-      <a href="register.html">دخول</a>
-    </nav>
-  </div>
+<header><div class="wrap top">
+  <a class="logo" href="index.html"><span class="mark">ز</span>زهير محرز</a>
+  <span class="secure">🔒 خلاص آمن</span>
+  <span class="help">محتاج مساعدة؟ تواصل معنا في واتساب</span>
+</div></header>
 
-  <div class="hero">
-    <h1>الدفع والتفعيل</h1>
-    <p>خلص ثمن الدورة <span class="highlight">بالتحويل البنكي</span> وصيفط الإيصال عبر واتساب — <span class="highlight">من CIH التفعيل ف الحين، ومن أي بنك آخر حتى يوصل التحويل.</span></p>
-  </div>
+<div class="stepsbar"><div class="wrap steps" id="stepsbar">
+  <div class="stepchip" data-chip="1"><span class="n">1</span>السلة</div>
+  <div class="stepchip" data-chip="2"><span class="n">2</span>الحساب</div>
+  <div class="stepchip" data-chip="3"><span class="n">3</span>الخلاص</div>
+  <div class="stepchip" data-chip="4"><span class="n">4</span>التأكيد</div>
+</div></div>
 
-  <div class="card" id="bank-steps">
-    <h2>الدفع بالتحويل البنكي — كيفاش كيتم؟</h2>
-    <div class="step"><div class="num">1</div><p><b>الدورة ديالك مختارة</b> — اختار البنك ديالك من الأسفل.</p></div>
-    <div class="step"><div class="num">2</div><p><b>منين تختار البنك ديالك غادي يبان ليك الـRIB لتحت</b> — نسخو ولا سكانيا الـ QR، وحوّل 499 درهم من تطبيق البنك ديالك أو من الوكالة.</p></div>
-    <div class="step"><div class="num">3</div><p><b>صيفط صورة الإيصال</b> عبر واتساب — الزر اللي لتحت، والرسالة جاهزة بالدورة والمبلغ.</p></div>
-    <div class="step"><div class="num">4</div><p><b>التفعيل:</b> من CIH ف الحين بعد التأكد من التوصل، ومن بنك آخر مباشرة بعد وصول التحويل.</p></div>
-  </div>
+<div class="wrap layout">
+<main>
+  <!-- 1 السلة -->
+  <section class="card panel" id="panel-1">
+    <h2>السلة ديالك</h2>
+    <p class="sub">اختار الدورة اللي بغيتي تخلص، والثمن غادي يبان ليك في ملخص الطلب.</p>
+    <div id="courses"></div>
+    <button class="btn" type="button" id="to-account">استمر ←</button>
+  </section>
 
-  <div class="card" id="chosen-course-card">
-    <h2>الدورة ديالك</h2>
-    <div class="chosen-course" id="chosen-course">
-      <img id="chosen-course-img" src="" alt="">
-      <div class="chosen-course-body">
-        <div class="cname" id="chosen-course-name"></div>
-        <div class="cmeta" id="chosen-course-meta"></div>
-        <div class="cprice">499 درهم</div>
-      </div>
-      <span class="chosen-badge">✓ مختارة</span>
+  <!-- 2 الحساب -->
+  <section class="card panel" id="panel-2" hidden>
+    <h2>حسابك</h2>
+    <p class="sub">صايب حسابك بالإيميل وكلمة السر، ولا دخل بحسابك إلا كان عندك من قبل.</p>
+    <label for="email">البريد الإلكتروني</label>
+    <input id="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:left">
+    <label for="password">كلمة السر</label>
+    <input id="password" type="password" autocomplete="new-password" placeholder="••••••••" dir="ltr" style="text-align:left">
+    <div class="strength"><i id="strength-bar"></i></div>
+    <p class="hint" id="strength-text">كلمة السر: 8 حروف على الأقل، فيها حرف كبير ورقم ورمز.</p>
+    <button class="btn" type="button" id="to-payment">استمر ←</button>
+    <button class="btn ghost" type="button" data-back="1">رجوع للسلة</button>
+  </section>
+
+  <!-- 3 الخلاص -->
+  <section class="card panel" id="panel-3" hidden>
+    <h2>الخلاص</h2>
+    <p class="sub">اختار طريقة الخلاص، وغادي تطلع ليك معلوماتها مكتوبة.</p>
+
+    <button type="button" class="method" data-method="paypal">
+      <span class="radio"></span><span class="mlogo"><img src="assets/banks/paypal-logo.png" alt="PayPal"></span>
+      <span><span class="mname">PayPal</span><span class="mtag">فوري</span><br><span class="mdesc">خلاص دولي — التفعيل بعد التأكد من التوصل.</span></span>
+    </button>
+    <div class="instructions" id="ins-paypal" hidden>
+      <div class="instructions-head"><b>معلومات الاستقبال عبر PayPal</b></div>
+      <p class="pending">يُنشر هنا فور تجهيزه</p>
     </div>
-    <p class="note" style="margin-top:14px"><a href="courses.html">← بدل الدورة</a></p>
-  </div>
 
-  <div class="card" id="no-course-card" hidden>
-    <h2>ما ختارتيش الدورة</h2>
-    <p style="color:#5B6B62">باش تخلص، ختار الدورة أولاً من صفحة الدورات.</p>
-    <p style="text-align:center"><a class="wa" href="courses.html" style="display:inline-block;padding:12px 28px">شوف الدورات ←</a></p>
-  </div>
+    <p class="group-label">بالتحويل أو الإيداع، يُفعَّل عند الاستلام</p>
 
-  <div class="card" id="bank-pick-card">
-    <h2>اختار البنك ديالك</h2>
-    <div class="bank-select" id="bank-select">
-      <button type="button" class="bank-bar" id="bank-bar" aria-haspopup="listbox" aria-expanded="false">
-        <span class="bank-bar-logo" id="bank-bar-logo"><span class="generic">🏦</span></span>
-        <span id="bank-bar-label">اختار البنك ديالك…</span>
-        <span class="bank-bar-arrow">▾</span>
-      </button>
-      <div class="bank-menu" id="bank-menu" role="listbox" hidden>
-        <button type="button" class="bank-item" data-bank="cih"><img src="assets/banks/cih-v2.png" alt="CIH Bank"><span>CIH Bank</span><em>⚡ تفعيل ف الحين</em></button>
-        <button type="button" class="bank-item" data-bank="attijariwafa"><img src="assets/banks/attijariwafa-v2.png" alt="التجاري وفا بنك"><span>التجاري وفا بنك</span><em>تفعيل حتى يوصل التحويل</em></button>
-        <button type="button" class="bank-item" data-bank="bp"><img src="assets/banks/banque-populaire-v2.png" alt="البنك الشعبي"><span>البنك الشعبي</span><em>تفعيل حتى يوصل التحويل</em></button>
-        <button type="button" class="bank-item" data-bank="boa"><img src="assets/banks/bank-of-africa-v2.png" alt="بنك إفريقيا"><span>بنك إفريقيا</span><em>تفعيل حتى يوصل التحويل</em></button>
-        <button type="button" class="bank-item" data-bank="other"><span class="bank-item-generic">🏦</span><span>بنك آخر</span><em>تفعيل حتى يوصل التحويل</em></button>
-      </div>
+    <button type="button" class="method" data-method="cih">
+      <span class="radio"></span><span class="mlogo"><img src="assets/banks/cih-bank-logo.png" alt="CIH Bank"></span>
+      <span><span class="mname">CIH Bank</span><span class="mtag">سريع</span><br><span class="mdesc">خلص من تطبيق CIH ديالك، تحويل فوري. التفعيل ف الحين بعد التأكد.</span></span>
+    </button>
+    <div class="instructions" id="ins-cih" hidden>
+      <div class="instructions-head"><b>تعليمات التحويل — بيانات الحساب البنكي</b>
+      <button class="copy-btn" type="button" data-copy="Titulaire : ZOUHAIR MAHREZ&#10;RIB : 230 780 4437427211001300 63&#10;IBAN : MA64 2307 8044 3742 7211 0013 0063&#10;Code SWIFT : CIHMMAMC">نسخ الكل</button></div>
+      <div class="rib-row"><span class="lbl">المستفيد</span><span class="val">ZOUHAIR MAHREZ</span><button class="copy-btn" type="button" data-copy="ZOUHAIR MAHREZ">نسخ</button></div>
+      <div class="rib-row"><span class="lbl">الحساب</span><span class="val">•••• 1300</span></div>
+      <div class="rib-row"><span class="lbl">RIB</span><span class="val">230 780 4437427211001300 63</span><button class="copy-btn" type="button" data-copy="230780443742721100130063">نسخ RIB</button></div>
+      <div class="rib-row"><span class="lbl">IBAN</span><span class="val">MA64 2307 8044 3742 7211 0013 0063</span><button class="copy-btn" type="button" data-copy="MA64230780443742721100130063">نسخ IBAN</button></div>
+      <div class="rib-row"><span class="lbl">Code SWIFT</span><span class="val">CIHMMAMC</span><button class="copy-btn" type="button" data-copy="CIHMMAMC">نسخ</button></div>
+      <div class="rib-row"><span class="lbl">المبلغ</span><span class="val amount">499 درهم</span></div>
+      <div class="qr-wrap"><img src="assets/banks/cih-qr.png" alt="QR ديال حساب CIH"><p>امسحه بتطبيق CIH البنكي</p></div>
+      <p class="hint">سبب التحويل: مرجع الطلب اللي غادي يطلع ليك في التأكيد.</p>
     </div>
-    <p class="note" style="margin-top:14px">منين تختار البنك ديالك، غادي يبان ليك الـRIB هنا لتحت مع زر النسخ و QR.</p>
-  </div>
 
-  <div class="card" id="rib-card" hidden>
-    <h2>🏦 معلومات التحويل البنكي</h2>
-    <div class="rib-row"><span class="lbl">المستفيد</span><span class="val">MONSIEUR ZOUHAIR MAHREZ</span></div>
-    <div class="rib-row"><span class="lbl">البنك</span><span class="val">CIH Bank</span></div>
-    <div class="rib-row"><span class="lbl">RIB</span><span class="val">230 780 4437427211001300 63</span><button class="copy-btn" type="button" data-copy="230780443742721100130063">نسخ RIB</button></div>
-    <div class="rib-row"><span class="lbl">IBAN</span><span class="val">MA64 2307 8044 3742 7211 0013 0063</span><button class="copy-btn" type="button" data-copy="MA64230780443742721100130063">نسخ IBAN</button></div>
-    <div class="rib-row"><span class="lbl">Code SWIFT</span><span class="val">CIHMMAMC</span></div>
+    <button type="button" class="method" data-method="transfer">
+      <span class="radio"></span><span class="mlogo">🏦</span>
+      <span><span class="mname">تحويل بنكي</span><br><span class="mdesc">من بنك آخر — التفعيل مباشرة بعد وصول التحويل والتأكد منه.</span></span>
+    </button>
+    <div class="instructions" id="ins-transfer" hidden>
+      <div class="instructions-head"><b>تعليمات التحويل — بيانات الحساب البنكي</b>
+      <button class="copy-btn" type="button" data-copy="Titulaire : ZOUHAIR MAHREZ&#10;RIB : 230 780 4437427211001300 63&#10;IBAN : MA64 2307 8044 3742 7211 0013 0063&#10;Code SWIFT : CIHMMAMC">نسخ الكل</button></div>
+      <div class="rib-row"><span class="lbl">المستفيد</span><span class="val">ZOUHAIR MAHREZ</span><button class="copy-btn" type="button" data-copy="ZOUHAIR MAHREZ">نسخ</button></div>
+
+      <div class="bank" data-bank="cih">
+        <button type="button" class="bank-head"><img src="assets/banks/cih-bank-logo.png" alt="CIH BANK"><span>CIH BANK •••• 1300</span><span class="check" hidden>✓</span><span class="chev">▾</span></button>
+        <div class="bank-body" hidden>
+          <div class="rib-row"><span class="lbl">RIB</span><span class="val">230 780 4437427211001300 63</span><button class="copy-btn" type="button" data-copy="230780443742721100130063">نسخ RIB</button></div>
+          <div class="rib-row"><span class="lbl">IBAN</span><span class="val">MA64 2307 8044 3742 7211 0013 0063</span><button class="copy-btn" type="button" data-copy="MA64230780443742721100130063">نسخ IBAN</button></div>
+          <div class="rib-row"><span class="lbl">Code SWIFT</span><span class="val">CIHMMAMC</span><button class="copy-btn" type="button" data-copy="CIHMMAMC">نسخ</button></div>
+        </div>
+      </div>
+
+      <div class="bank" data-bank="saham">
+        <button type="button" class="bank-head"><img src="assets/banks/saham-bank-logo.png" alt="SAHAM BANK"><span>SAHAM BANK</span><span class="check" hidden>✓</span><span class="chev">▾</span></button>
+        <div class="bank-body" hidden>
+          <div class="rib-row"><span class="lbl">RIB</span><span class="pending">يُنشر هنا فور تجهيزه</span></div>
+          <div class="rib-row"><span class="lbl">IBAN</span><span class="pending">يُنشر هنا فور تجهيزه</span></div>
+          <div class="rib-row"><span class="lbl">Code SWIFT</span><span class="pending">يُنشر هنا فور تجهيزه</span></div>
+        </div>
+      </div>
+
+      <div class="bank" data-bank="boa">
+        <button type="button" class="bank-head"><img src="assets/banks/bank-of-africa-logo.png" alt="BANK OF AFRICA"><span>BANK OF AFRICA</span><span class="check" hidden>✓</span><span class="chev">▾</span></button>
+        <div class="bank-body" hidden>
+          <div class="rib-row"><span class="lbl">RIB</span><span class="pending">يُنشر هنا فور تجهيزه</span></div>
+          <div class="rib-row"><span class="lbl">IBAN</span><span class="pending">يُنشر هنا فور تجهيزه</span></div>
+          <div class="rib-row"><span class="lbl">Code SWIFT</span><span class="pending">يُنشر هنا فور تجهيزه</span></div>
+        </div>
+      </div>
+      <p class="hint">سبب التحويل: مرجع الطلب اللي غادي يطلع ليك في التأكيد.</p>
+    </div>
+
+    <h2 style="margin-top:28px">معلومات الفوترة</h2>
+    <div class="grid2">
+      <div><label for="bill-type">النوع</label>
+      <select id="bill-type"><option value="person">فرد</option><option value="company">شركة</option></select></div>
+      <div><label for="bill-country">البلد</label>
+      <select id="bill-country"><option>المغرب</option><option>فرنسا</option><option>بلجيكا</option><option>كندا</option><option>السعودية</option><option>أخرى</option></select></div>
+    </div>
+    <label for="bill-name">الاسم الكامل</label>
+    <input id="bill-name" type="text" autocomplete="name">
+    <div id="ice-row" hidden><label for="bill-ice">ICE</label>
+    <input id="bill-ice" type="text" dir="ltr" style="text-align:left"></div>
+    <label for="bill-address">العنوان</label>
+    <input id="bill-address" type="text" autocomplete="street-address">
+    <div class="grid2">
+      <div><label for="bill-city">المدينة</label><input id="bill-city" type="text" autocomplete="address-level2"></div>
+      <div><label for="bill-phone">الهاتف</label><input id="bill-phone" type="tel" autocomplete="tel" dir="ltr" style="text-align:left"></div>
+    </div>
+    <label class="checkline"><input type="checkbox" id="terms"> <span>كنوافق على شروط الاستعمال وسياسة الخصوصية</span></label>
+    <button class="btn" type="button" id="confirm-btn">أكد الطلب — 499 درهم بالضريبة</button>
+    <button class="btn ghost" type="button" data-back="2">رجوع للحساب</button>
+  </section>
+
+  <!-- 4 التأكيد -->
+  <section class="card panel" id="panel-4" hidden>
+    <h2>✅ تأكد الطلب ديالك</h2>
+    <p class="sub">هاهو مرجع الطلب، كتبو في سبب التحويل، ومن بعد صيفط صورة الإيصال في واتساب باش تتفعل الدورة.</p>
+    <div class="ref" id="order-ref">—</div>
+    <div class="rib-row"><span class="lbl">الدورة</span><b id="conf-course">—</b></div>
+    <div class="rib-row"><span class="lbl">طريقة الخلاص</span><b id="conf-method">—</b></div>
     <div class="rib-row"><span class="lbl">المبلغ</span><span class="val amount">499 درهم</span></div>
-    <div class="qr-wrap"><img src="assets/banks/rib-qr.png" alt="QR code ديال الـ RIB"><p>سكانيا الـ QR من تطبيق البنك ديالك باش يطلع ليك الـ RIB مباشرة</p></div>
-  </div>
+    <a class="btn wa" id="wa-btn" href="https://wa.me/212664651301" target="_blank" rel="noopener">صيفط الإيصال عبر واتساب ←</a>
+    <p class="hint" style="text-align:center">من CIH التفعيل ف الحين بعد التأكد، ومن بنك آخر مباشرة بعد وصول التحويل.</p>
+  </section>
+</main>
 
-  <div class="summary" id="bank-summary" hidden>
-    <h2 style="margin-top:0">ملخص الدفع</h2>
-    <div class="row"><span>الدورة</span><b id="sum-course">— اختار دورة من الأعلى —</b></div>
-    <div class="row"><span>البنك ديالك</span><b id="sum-bank">— اختار بنك من الأعلى —</b></div>
-    <div class="row"><span>التفعيل</span><b id="sum-activation">—</b></div>
-    <div class="row"><span>الثمن</span><b>499 درهم</b></div>
-    <a class="wa" id="wa-btn" href="https://wa.me/212664651301" target="_blank" rel="noopener">صيفط الإيصال عبر واتساب ←</a>
-    <p class="note">الرسالة غادي تكون جاهزة بالدورة والمبلغ — صيفطها مع صورة الإيصال.</p>
-  </div>
-
-  <div class="trust">
-    <div>🔒 شهادة إتمام مختومة إلكترونياً — بشراكة مع بيت الوقاية</div>
-    <div>⚡ تفعيل ف الحين من CIH • حتى يوصل التحويل من بنك آخر</div>
-    <div>🎥 دورات بالدارجة — فيديوهات تطبيقية من المركز</div>
-  </div>
-
-  <div class="card faq">
-    <h2>أسئلة شائعة</h2>
-    <h3>علاش التفعيل من CIH فوري ومن بنك آخر لا؟</h3>
-    <p>حيت التحويل من CIH لحساب CIH كيوصل ف الحين، بينما التحويل من بنك آخر كياخد وقت باش يوصل — والتفعيل كيتم مباشرة بعد التأكد من وصول الأداء.</p>
-    <h3>كيفاش نعرف بلي الدورة تفعلات؟</h3>
-    <p>غادي تبان ليك في صفحة «دوراتي» بحالة «مفعّلة» وغادي تتفتح ليك الدروس.</p>
-    <h3>شنو ندير إلا وقع خطأ في التحويل؟</h3>
-    <p>تواصل معانا فوراً في واتساب بالإيصال، وغادي نعاونوك.</p>
-  </div>
-
-  <div class="foot">© 2026 زهير محرز — جميع الحقوق محفوظة ·</div>
+<aside class="summary">
+  <h2>ملخص الطلب</h2>
+  <div class="row"><span id="sum-course">— اختار دورة —</span><b>499 درهم</b></div>
+  <div class="row"><span>المجموع دون ضريبة</span><b>415.83 درهم</b></div>
+  <div class="row"><span>الضريبة 20%</span><b>83.17 درهم</b></div>
+  <div class="row total"><span>المجموع بالضريبة</span><b>499 درهم</b></div>
+  <p class="renew">الدورة كتتفتح ليك بعد التأكد من الخلاص، بلا تجديد شهري.</p>
+  <div class="promo"><input id="promo" type="text" placeholder="كود تخفيض"><button type="button" id="promo-btn">طبق</button></div>
+  <p class="hint" id="promo-msg"></p>
+  <div class="methods-icons"><span>PayPal</span><span>CIH Bank</span><span>تحويل بنكي</span></div>
+</aside>
 </div>
+
+<div class="foot">© 2026 زهير محرز — جميع الحقوق محفوظة</div>
+
 <script>
 (function(){
-var COURSES = {
-  hijama: { short: 'الحجامة', name: 'دورة الحجامة وخرائطها', meta: '9 وحدات • 38 درس • ~7 ساعات', img: 'assets/course-hijama.jpg' },
-  bone: { short: 'تقويم العظام', name: 'دورة تقويم العظام', meta: 'فيديوهات تطبيقية • تقييم عملي', img: 'assets/course-bone.jpg' },
-  acu: { short: 'الوخز بالإبر الصينية', name: 'دورة الوخز بالإبر الصينية وخرائطها', meta: 'خرائط النقاط • فيديوهات تطبيقية', img: 'assets/course-acu.jpg' }
+var COURSES={
+ hijama:{short:'الحجامة',name:'دورة الحجامة وخرائطها',meta:'9 وحدات • 38 درس • ~7 ساعات',img:'assets/course-hijama.jpg'},
+ bone:{short:'تقويم العظام',name:'دورة تقويم العظام',meta:'فيديوهات تطبيقية • تقييم عملي',img:'assets/course-bone.jpg'},
+ acu:{short:'الوخز بالإبر الصينية',name:'دورة الوخز بالإبر الصينية وخرائطها',meta:'خرائط النقاط • فيديوهات تطبيقية',img:'assets/course-acu.jpg'}
 };
-var BANKS = {
-  cih: { name: 'CIH Bank', instant: true },
-  attijariwafa: { name: 'التجاري وفا بنك', instant: false },
-  bp: { name: 'البنك الشعبي', instant: false },
-  boa: { name: 'بنك إفريقيا', instant: false },
-  other: { name: 'بنك آخر', instant: false }
-};
-var state = { course: null, bank: null };
-function $(id){ return document.getElementById(id); }
-function render(){
-  var rib = $('rib-card');
-  if (rib) rib.hidden = !state.bank;
-  var sum = $('bank-summary');
-  if (sum) sum.hidden = !(state.course && state.bank);
-  $('sum-course').textContent = state.course ? COURSES[state.course].short : '— اختار دورة من الأعلى —';
-  $('sum-bank').textContent = state.bank ? BANKS[state.bank].name : '— اختار بنك من الأعلى —';
-  if (state.bank) {
-    $('sum-activation').textContent = BANKS[state.bank].instant
-      ? '⚡ ف الحين — ملي يوصّلنا الإيصال، التفعيل كيتم ف الحين'
-      : 'حتى يوصل التحويل — التفعيل كيتم مباشرة بعد التأكد من وصول الأداء';
-  } else {
-    $('sum-activation').textContent = '—';
-  }
-  var msg;
-  if (state.course && state.bank) {
-    msg = 'سلام، خلصت دورة ' + COURSES[state.course].short + ' بالتحويل البنكي (499 درهم) من ' + BANKS[state.bank].name + '، وهاهي صورة الإيصال.';
-  } else if (state.course) {
-    msg = 'سلام، خلصت دورة ' + COURSES[state.course].short + ' بالتحويل البنكي (499 درهم)، وهاهي صورة الإيصال.';
-  } else {
-    msg = 'سلام، بغيت نخلص دورة 499 درهم بالتحويل البنكي.';
-  }
-  $('wa-btn').href = 'https://wa.me/212664651301?text=' + encodeURIComponent(msg);
+var METHODS={paypal:'PayPal',cih:'CIH Bank',transfer:'تحويل بنكي'};
+var state={course:null,method:null,step:1};
+function $(id){return document.getElementById(id);}
+var box=$('courses');
+Object.keys(COURSES).forEach(function(k){
+ var c=COURSES[k],b=document.createElement('button');
+ b.type='button';b.className='course';b.setAttribute('data-course',k);
+ b.innerHTML='<span class="radio"></span><img src="'+c.img+'" alt=""><span><span class="cname">'+c.name+'</span><br><span class="cmeta">'+c.meta+'</span></span><span class="cprice">499 درهم</span>';
+ b.addEventListener('click',function(){selectCourse(k);});
+ box.appendChild(b);
+});
+function selectCourse(k){
+ state.course=k;
+ document.querySelectorAll('.course').forEach(function(el){el.classList.toggle('selected',el.getAttribute('data-course')===k);});
+ $('sum-course').textContent=COURSES[k].name;
 }
-var BANK_LOGOS = {
-  cih: 'assets/banks/cih-v2.png',
-  attijariwafa: 'assets/banks/attijariwafa-v2.png',
-  bp: 'assets/banks/banque-populaire-v2.png',
-  boa: 'assets/banks/bank-of-africa-v2.png'
-};
-function setChosenCourse(c){
-  if (!COURSES[c]) return false;
-  $('chosen-course-img').src = COURSES[c].img;
-  $('chosen-course-img').alt = COURSES[c].name;
-  $('chosen-course-name').textContent = COURSES[c].name;
-  $('chosen-course-meta').textContent = COURSES[c].meta;
-  state.course = c;
-  return true;
+function gotoStep(n){
+ state.step=n;
+ [1,2,3,4].forEach(function(i){$('panel-'+i).hidden=i!==n;});
+ document.querySelectorAll('.stepchip').forEach(function(ch){
+  var i=+ch.getAttribute('data-chip');
+  ch.classList.toggle('active',i===n);
+  ch.classList.toggle('done',i<n);
+  ch.querySelector('.n').textContent=i<n?'✓':i;
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-function selectBank(b){
-  if (!BANKS[b]) return;
-  document.querySelectorAll('.bank-item').forEach(function (it) {
-    it.classList.toggle('selected', it.getAttribute('data-bank') === b);
+$('to-account').addEventListener('click',function(){
+ if(!state.course){alert('اختار الدورة أولاً');return;}
+ gotoStep(2);
+});
+$('to-payment').addEventListener('click',function(){
+ var e=$('email').value.trim(),p=$('password').value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){alert('دخل بريد إلكتروني صحيح');return;}
+ if(p.length<8){alert('كلمة السر خاصها 8 حروف على الأقل');return;}
+ gotoStep(3);
+});
+document.querySelectorAll('[data-back]').forEach(function(b){
+ b.addEventListener('click',function(){gotoStep(+b.getAttribute('data-back'));});
+});
+$('password').addEventListener('input',function(){
+ var p=this.value,s=0;
+ if(p.length>=8)s++;if(/[A-Z]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;
+ var bar=$('strength-bar');bar.style.width=(s*25)+'%';
+ bar.style.background=['#E11D48','#E11D48','#F59E0B','#84CC16','#16A34A'][s];
+ $('strength-text').textContent='قوة كلمة السر: '+['ضعيفة بزاف','ضعيفة','متوسطة','مزيانة','قوية'][s]+' — 8 حروف على الأقل، حرف كبير ورقم ورمز.';
+});
+function selectMethod(m){
+ state.method=m;
+ document.querySelectorAll('.method').forEach(function(el){el.classList.toggle('selected',el.getAttribute('data-method')===m);});
+ ['paypal','cih','transfer'].forEach(function(x){$('ins-'+x).hidden=x!==m;});
+}
+document.querySelectorAll('.method').forEach(function(el){
+ el.addEventListener('click',function(){selectMethod(el.getAttribute('data-method'));});
+});
+document.querySelectorAll('.bank').forEach(function(bank){
+ bank.querySelector('.bank-head').addEventListener('click',function(){
+  var open=bank.classList.contains('selected');
+  document.querySelectorAll('.bank').forEach(function(b){
+   b.classList.remove('selected');b.querySelector('.bank-body').hidden=true;b.querySelector('.check').hidden=true;
   });
-  var logo = $('bank-bar-logo');
-  if (logo) {
-    logo.innerHTML = BANK_LOGOS[b]
-      ? '<img src="' + BANK_LOGOS[b] + '" alt="' + BANKS[b].name + '">'
-      : '<span class="generic">🏦</span>';
-  }
-  $('bank-bar-label').textContent = BANKS[b].name;
-  state.bank = b;
-  closeBankMenu();
-  render();
-  var rib = $('rib-card');
-  if (rib && !rib.hidden) rib.scrollIntoView({behavior:'smooth', block:'nearest'});
-}
-function closeBankMenu(){
-  var menu = $('bank-menu'), bar = $('bank-bar');
-  if (menu) menu.hidden = true;
-  if (bar) bar.setAttribute('aria-expanded', 'false');
-}
-$('bank-bar').addEventListener('click', function (e) {
-  e.stopPropagation();
-  var menu = $('bank-menu'), bar = $('bank-bar');
-  var open = menu.hidden;
-  menu.hidden = !open;
-  bar.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if(!open){bank.classList.add('selected');bank.querySelector('.bank-body').hidden=false;bank.querySelector('.check').hidden=false;}
+ });
 });
-document.querySelectorAll('.bank-item').forEach(function (it) {
-  it.addEventListener('click', function (e) {
-    e.stopPropagation();
-    selectBank(it.getAttribute('data-bank'));
-  });
-});
-document.addEventListener('click', function (e) {
-  var wrap = $('bank-select');
-  if (wrap && !wrap.contains(e.target)) closeBankMenu();
-});
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBankMenu(); });
-function copyText(text, btn){
-  function done(){
-    var old = btn.textContent;
-    btn.textContent = '✓ تنسخ';
-    btn.classList.add('done');
-    setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 2000);
-  }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
-  } else {
-    fallbackCopy(text, done);
-  }
+$('bill-type').addEventListener('change',function(){$('ice-row').hidden=this.value!=='company';});
+function copyText(text,btn){
+ function done(){var o=btn.textContent;btn.textContent='✓ تنسخ';btn.classList.add('done');
+  setTimeout(function(){btn.textContent=o;btn.classList.remove('done');},2000);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fb();});}
+ else fb();
+ function fb(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}
+  document.body.removeChild(ta);}
 }
-function fallbackCopy(text, done){
-  var ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); done(); } catch (e) {}
-  document.body.removeChild(ta);
-}
-document.querySelectorAll('.copy-btn').forEach(function (btn) {
-  btn.addEventListener('click', function () { copyText(btn.getAttribute('data-copy'), btn); });
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+ btn.addEventListener('click',function(e){e.stopPropagation();copyText(btn.getAttribute('data-copy'),btn);});
 });
-var params = new URLSearchParams(window.location.search);
-var c = params.get('course'), b = params.get('bank');
-if (c && COURSES[c]) {
-  setChosenCourse(c);
-} else {
-  $('chosen-course-card').hidden = true;
-  $('bank-pick-card').hidden = true;
-  $('no-course-card').hidden = false;
-}
-if (b && BANKS[b]) selectBank(b);
-render();
+$('promo-btn').addEventListener('click',function(){
+ $('promo-msg').textContent=$('promo').value.trim()?'هاد الكود ما صالحش دابا.':'دخل كود التخفيض أولاً.';
+});
+$('confirm-btn').addEventListener('click',function(){
+ if(!state.method){alert('اختار طريقة الخلاص أولاً');return;}
+ if(!$('bill-name').value.trim()){alert('دخل الاسم الكامل في معلومات الفوترة');return;}
+ if(!$('terms').checked){alert('وافق على الشروط أولاً');return;}
+ var ref='ZM-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ $('order-ref').textContent=ref;
+ $('conf-course').textContent=COURSES[state.course].name;
+ $('conf-method').textContent=METHODS[state.method];
+ var msg='سلام، أكدت طلب دورة '+COURSES[state.course].short+' (499 درهم) عبر '+METHODS[state.method]+'، مرجع الطلب '+ref+'، وهاهي صورة الإيصال.';
+ $('wa-btn').href='https://wa.me/212664651301?text='+encodeURIComponent(msg);
+ gotoStep(4);
+});
+var params=new URLSearchParams(window.location.search);
+var c=params.get('course');if(c&&COURSES[c])selectCourse(c);else selectCourse('hijama');
+var m=params.get('method')||params.get('bank');
+if(m&&METHODS[m])selectMethod(m);
+var s=parseInt(params.get('step')||'1',10);
+if(s>=1&&s<=3)gotoStep(s);else gotoStep(1);
 })();
 </script>
 </body>
