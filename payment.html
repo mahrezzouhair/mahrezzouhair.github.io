@@ -56,6 +56,7 @@ input:focus,select:focus{outline:2px solid rgba(21,101,216,.35);border-color:#15
 .method.selected{border-color:#1565D8;box-shadow:0 0 0 2px rgba(21,101,216,.2)}
 .method .mlogo{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:2px 8px;height:58px;min-width:132px;flex-shrink:0;display:grid;place-items:center;font-weight:900;color:#003087}
 .method .mlogo img{height:50px;width:auto;max-width:170px;object-fit:contain;display:block}
+.method .mlogo img.pp-logo{height:30px;max-width:118px}
 .method .mname{font-weight:900;font-size:1.05rem}
 .method .mdesc{color:#64748B;font-size:.92rem}
 .method .mtag{display:inline-block;background:#E8F1FD;color:#1565D8;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:900;margin-inline-start:6px}
@@ -145,7 +146,7 @@ input:focus,select:focus{outline:2px solid rgba(21,101,216,.35);border-color:#15
     <p class="sub">اختار طريقة الخلاص، وغادي تطلع ليك معلوماتها مكتوبة.</p>
 
     <button type="button" class="method" data-method="paypal">
-      <span class="radio"></span><span class="mlogo"><img src="assets/banks/paypal-logo.png" alt="PayPal"></span>
+      <span class="radio"></span><span class="mlogo"><img class="pp-logo" src="assets/banks/paypal-logo.png" alt="PayPal"></span>
       <span><span class="mname">PayPal</span><span class="mtag">فوري</span><br><span class="mdesc">خلاص دولي — التفعيل بعد التأكد من التوصل.</span></span>
     </button>
     <div class="instructions" id="ins-paypal" hidden>
