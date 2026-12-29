@@ -36,6 +36,12 @@ nav.main a.active,nav.main a:hover{color:#fff}
 .meta{color:#9DB8A8;font-size:.92rem;margin:0 0 10px}
 .who{border:1px solid #2C4A38;background:#0E1A14;border-radius:12px;padding:10px 12px;font-weight:700;margin:0 0 8px}
 .cert{border:1px solid #D9A441;background:#241A06;border-radius:12px;padding:10px 12px;font-weight:700;margin:0 0 14px}
+.card{transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--neon);transform:translateY(-3px)}
+.price-badge{position:absolute;top:14px;inset-inline-start:14px;z-index:2;background:var(--neon);color:#06280F;font-weight:900;font-size:1rem;line-height:1.4;padding:4px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.buy-btn{display:block;text-align:center;margin-top:14px;padding:13px 22px;border-radius:999px;background:var(--neon);color:#06280F;font-weight:900;font-size:1.05rem}
+.buy-btn:hover{filter:brightness(1.07)}
+.buy-btn::after{content:"";position:absolute;inset:0;z-index:1}
 .note{color:#9DB8A8;text-align:center;margin:0 0 8px}
 .foot{border-top:1px solid #1C3325;padding:20px 0 40px;color:#7C9A88;font-size:.85rem;text-align:center}
 @media(max-width:960px){.grid{grid-template-columns:1fr}nav.main{display:none}}
@@ -52,18 +58,18 @@ nav.main a.active,nav.main a:hover{color:#fff}
       <a href="verify.html">تحقق من شهادة</a>
       <a href="register.html">دخول</a>
     </nav>
-    <span class="btn soon-btn" aria-disabled="true">قريباً</span>
+    <a class="btn" href="#courses-list">اشترك الآن</a>
   </div>
 
   <div class="hero">
     <h1>الدورات</h1>
     <p>تكوين تطبيقي بالدارجة، من ممارس وباحث — فيديوهات تطبيقية من المركز، تقييم حقيقي، وشهادة إتمام مختومة إلكترونياً وقابلة للتحقق — بشراكة مع بيت الوقاية.</p>
-    <p>الدورات قيد الإعداد وستنطلق قريباً. التسجيل غير مفتوح بعد.</p>
+    <p>التسجيل مفتوح الآن: اختر الدورة، واشترك بـ 499 درهماً — يُفعَّل اشتراكك بعد التأكد من الأداء.</p>
   </div>
 
   <div class="grid" id="courses-list">
     <div class="card">
-      <span class="soon-badge">قريباً</span>
+      <span class="price-badge">499 درهم</span>
       <img src="assets/course-hijama.jpg" alt="دورة الحجامة وخرائطها">
       <div class="body">
         <h2>دورة الحجامة وخرائطها</h2>
@@ -71,11 +77,12 @@ nav.main a.active,nav.main a:hover{color:#fff}
         <p class="meta">9 وحدات • 38 درس • ~7 ساعات • بالدارجة</p>
         <p class="who">🌿 بمواءمة مع معايير WHO في السلامة والتعقيم</p>
         <p class="cert">🔒 شهادة إتمام مختومة إلكترونياً — رقم تسلسلي + QR قابل للتحقق — بشراكة مع بيت الوقاية</p>
+        <a class="buy-btn" href="payment.html?course=hijama">اشترك الآن — 499 درهم</a>
       </div>
     </div>
 
     <div class="card">
-      <span class="soon-badge">قريباً</span>
+      <span class="price-badge">499 درهم</span>
       <img src="assets/course-bone.jpg" alt="دورة تقويم العظام">
       <div class="body">
         <h2>دورة تقويم العظام</h2>
@@ -83,11 +90,12 @@ nav.main a.active,nav.main a:hover{color:#fff}
         <p class="meta">فيديوهات تطبيقية • بالدارجة • تقييم عملي</p>
         <p class="who">🌿 تكوين بمعايير سلامة مهنية</p>
         <p class="cert">🔒 شهادة إتمام مختومة إلكترونياً — رقم تسلسلي + QR قابل للتحقق — بشراكة مع بيت الوقاية</p>
+        <a class="buy-btn" href="payment.html?course=bone">اشترك الآن — 499 درهم</a>
       </div>
     </div>
 
     <div class="card">
-      <span class="soon-badge">قريباً</span>
+      <span class="price-badge">499 درهم</span>
       <img src="assets/course-acu.jpg" alt="دورة الوخز بالإبر الصينية">
       <div class="body">
         <h2>دورة الوخز بالإبر الصينية وخرائطها</h2>
@@ -95,11 +103,12 @@ nav.main a.active,nav.main a:hover{color:#fff}
         <p class="meta">خرائط النقاط • فيديوهات تطبيقية • بالدارجة</p>
         <p class="who">🌿 بمواءمة مع معايير الممارسة الآمنة (WHO)</p>
         <p class="cert">🔒 شهادة إتمام مختومة إلكترونياً — رقم تسلسلي + QR قابل للتحقق — بشراكة مع بيت الوقاية</p>
+        <a class="buy-btn" href="payment.html?course=acu">اشترك الآن — 499 درهم</a>
       </div>
     </div>
   </div>
 
-  <p class="note">سيُعلن عن الثمن وموعد الانطلاق وفتح التسجيل قريباً.</p>
+  <p class="note">ثمن كل دورة 499 درهماً — اضغط على أي دورة للاشتراك وإتمام الأداء.</p>
   <div class="foot">© 2026 زهير محرز — جميع الحقوق محفوظة ·</div>
 </div>
 

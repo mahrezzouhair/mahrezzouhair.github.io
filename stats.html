@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>إحصائيات الدورات — زهير محرز</title>
+<meta name="description" content="صفحة خاصة بالمالك: إحصائيات طلبات الالتحاق بالدورات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+:root{--dark:#0A120F;--neon:#1ED760}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--dark);color:#E7F3EB;line-height:1.8}
+a{color:var(--neon);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:1.15rem;color:#fff}
+.logo .mark{display:inline-block;background:var(--neon);color:#06280F;border-radius:8px;padding:0 8px;margin-left:6px}
+.btn{display:inline-block;padding:10px 24px;border-radius:999px;background:var(--neon);color:#06280F;font-weight:900;border:0;font-family:inherit;font-size:1rem;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;border:1px solid #2C4A38;color:#E7F3EB}
+.hero{padding:30px 0 6px;text-align:center}
+.hero h1{font-size:2.1rem;margin:0 0 6px}
+.hero p{color:#9DB8A8;margin:0 auto;max-width:640px}
+.card{background:#101E16;border:1px solid #1C3325;border-radius:20px;padding:22px;margin:18px 0}
+.card h2{font-size:1.3rem;margin:0 0 14px}
+.login-card{max-width:440px;margin:26px auto}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2C4A38;background:#0A120F;color:#fff;font-family:inherit;font-size:1rem}
+input:focus{outline:2px solid rgba(30,215,96,.4);border-color:var(--neon)}
+.login-card .btn{width:100%;margin-top:20px;padding:14px}
+.note{color:#9DB8A8;font-size:.95rem}
+.msg{margin-top:14px;font-weight:700}
+.msg .err{color:#FF7A7A}
+.msg .ok{color:var(--neon)}
+.alert{border:1px solid #D9A441;background:#241A06;border-radius:14px;padding:16px 18px;font-weight:700;margin:18px 0}
+.alert.err{border-color:#D92D20;background:#2A0E0C}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:22px 0 4px}
+.kpi{background:#101E16;border:1px solid #1C3325;border-radius:18px;padding:18px;text-align:center}
+.kpi .num{font-size:1.9rem;font-weight:900;color:#fff;line-height:1.3}
+.kpi .lbl{color:#9DB8A8;font-weight:700;font-size:.92rem}
+.kpi.revenue{border-color:var(--neon)}
+.kpi.revenue .num{color:var(--neon)}
+.bar-row{display:grid;grid-template-columns:190px 1fr 90px;gap:14px;align-items:center;padding:8px 0}
+.bar-row .name{font-weight:800}
+.bar-row .val{font-weight:900;text-align:end}
+.bar{height:16px;background:#0A120F;border:1px solid #2C4A38;border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--neon);border-radius:999px;transition:width .4s}
+.bar.method>i{background:#D9A441}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-top:1px solid #1C3325;text-align:start}
+th{color:#9DB8A8;font-size:.92rem;border-top:0}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:800;font-size:.85rem}
+.badge.pending{background:#3A2E0A;color:#FFD97A}
+.badge.approved{background:#0E2E1A;color:#7CFFAB}
+.badge.rejected{background:#3A1212;color:#FF9A9A}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.toolbar .note{margin-inline-start:auto}
+.foot{border-top:1px solid #1C3325;padding:20px 0 40px;color:#7C9A88;font-size:.85rem;text-align:center;margin-top:26px}
+@media(max-width:960px){.kpis{grid-template-columns:repeat(2,1fr)}.bar-row{grid-template-columns:120px 1fr 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="index.html"><span class="mark">ز</span>زهير محرز</a>
+    <span class="note">🔒 صفحة خاصة بالمالك</span>
+  </div>
+
+  <div class="hero">
+    <h1>إحصائيات الدورات</h1>
+    <p>طلبات الالتحاق، التفعيلات والمداخيل — كتقرا مباشرة من قاعدة البيانات بعد الدخول بحساب المالك.</p>
+  </div>
+
+  <!-- الدخول -->
+  <div class="card login-card" id="login-view">
+    <h2>دخول المالك</h2>
+    <p class="note">دخل بالإيميل وكلمة السر ديال حسابك في الموقع، وغادي تطلع ليك الإحصائيات.</p>
+    <label for="email">البريد الإلكتروني</label>
+    <input id="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:left">
+    <label for="password">كلمة السر</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" dir="ltr" style="text-align:left">
+    <button class="btn" type="button" id="btn-login">دخول</button>
+    <div class="msg" id="login-msg"></div>
+  </div>
+
+  <!-- الإحصائيات -->
+  <div id="stats-view" style="display:none">
+    <div class="toolbar">
+      <button class="btn" type="button" id="btn-refresh">تحديث الأرقام</button>
+      <button class="btn ghost" type="button" id="btn-logout">خروج</button>
+      <span class="note" id="who"></span>
+    </div>
+    <div id="stats-alert"></div>
+    <div id="stats-body" style="display:none">
+      <div class="kpis">
+        <div class="kpi"><div class="num" id="k-total">—</div><div class="lbl">مجموع الطلبات</div></div>
+        <div class="kpi"><div class="num" id="k-approved">—</div><div class="lbl">مفعّلة</div></div>
+        <div class="kpi"><div class="num" id="k-pending">—</div><div class="lbl">قيد الانتظار</div></div>
+        <div class="kpi"><div class="num" id="k-rejected">—</div><div class="lbl">مرفوضة</div></div>
+        <div class="kpi revenue"><div class="num" id="k-revenue">—</div><div class="lbl">المداخيل (المفعّلة × 499 درهم)</div></div>
+      </div>
+
+      <div class="card">
+        <h2>الدورات الأكثر مبيعاً</h2>
+        <p class="note">الترتيب حسب عدد الطلبات المفعّلة لكل دورة.</p>
+        <div id="course-bars"></div>
+      </div>
+
+      <div class="card">
+        <h2>التوزيع حسب طريقة الخلاص</h2>
+        <p class="note">حسب جميع الطلبات المسجلة.</p>
+        <div id="method-bars"></div>
+      </div>
+
+      <div class="card">
+        <h2>آخر الطلبات</h2>
+        <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>الاسم</th><th>الدورة</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+          <tbody id="latest-rows"></tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">© 2026 زهير محرز — جميع الحقوق محفوظة</div>
+</div>
+
+<script>
+(function(){
+var firebaseConfig = {
+  apiKey: "AIzaSyClqrivuAchdsapjqcvwQnUq6Wz2po6_kg",
+  authDomain: "hijama-tracker.firebaseapp.com",
+  projectId: "hijama-tracker",
+  storageBucket: "hijama-tracker.firebasestorage.app",
+  messagingSenderId: "862559400219",
+  appId: "1:862559400219:web:7302f2cee9f80fb5e263be"
+};
+if (typeof firebase === 'undefined') {
+  document.getElementById('login-msg').innerHTML = '<span class="err">ما قدرناش نتصلو بخدمة الدخول — تأكد من الاتصال بالإنترنت وعاود تحميل الصفحة.</span>';
+  return;
+}
+firebase.initializeApp(firebaseConfig);
+var auth = firebase.auth(), db = firebase.firestore();
+var PRICE = 499;
+var COURSE_NAMES = { hijama: 'دورة الحجامة وخرائطها', bone: 'دورة تقويم العظام', acu: 'دورة الوخز بالإبر الصينية وخرائطها' };
+var METHOD_NAMES = { bank: 'تحويل بنكي', transfer: 'تحويل بنكي', cih: 'CIH Bank', paypal: 'PayPal', cash: 'نقداً' };
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function statusLabel(s){ return { pending: 'قيد الانتظار', approved: 'مفعّلة', rejected: 'مرفوضة' }[s] || (s || '—'); }
+function courseIdOf(e){
+  if (e.courseId && COURSE_NAMES[e.courseId]) return e.courseId;
+  if (e.course === 'الحجامة') return 'hijama';
+  if (e.course === 'تقويم العظام') return 'bone';
+  if (e.course === 'الوخز بالإبر الصينية') return 'acu';
+  return null;
+}
+function courseLabel(e){
+  var cid = courseIdOf(e);
+  return cid ? COURSE_NAMES[cid] : (e.course || '—');
+}
+function methodLabel(m){ return METHOD_NAMES[m] || (m ? String(m) : 'غير محددة'); }
+function timeOf(e){
+  var t = e.createdAt;
+  if (!t) return 0;
+  if (t.toMillis) return t.toMillis();
+  if (t.seconds) return t.seconds * 1000;
+  var d = new Date(t); return isNaN(d) ? 0 : d.getTime();
+}
+function dateLabel(e){
+  var ms = timeOf(e);
+  if (!ms) return '—';
+  return new Date(ms).toLocaleDateString('ar-MA', { year: 'numeric', month: '2-digit', day: '2-digit' });
+}
+function barsHtml(rows, cls){
+  var max = rows.reduce(function(m, r){ return Math.max(m, r.value); }, 0);
+  return rows.map(function(r){
+    var pct = max ? Math.round(r.value / max * 100) : 0;
+    return '<div class="bar-row"><span class="name">' + esc(r.name) + '</span>' +
+      '<span class="bar ' + cls + '"><i style="width:' + pct + '%"></i></span>' +
+      '<span class="val">' + r.value + (r.extra ? ' <span class="note">' + esc(r.extra) + '</span>' : '') + '</span></div>';
+  }).join('');
+}
+function showAlert(html, isErr){
+  $('stats-alert').innerHTML = html ? '<div class="alert' + (isErr ? ' err' : '') + '">' + html + '</div>' : '';
+}
+async function loadStats(){
+  showAlert('جاري تحميل الأرقام من قاعدة البيانات…', false);
+  $('stats-body').style.display = 'none';
+  var snap;
+  try {
+    snap = await db.collection('course-enrollments').get();
+  } catch (e) {
+    if (e && e.code === 'permission-denied') {
+      showAlert('قواعد Firestore منعات قراءة طلبات الالتحاق بهاد الحساب، فما كاين حتى رقم يتعرض دابا. ' +
+        'خاص قواعد الأمان في مشروع hijama-tracker تسمح لحساب المالك بقراءة مجموعة course-enrollments كاملة، ومن بعد عاود حدّث الصفحة.', true);
+    } else {
+      showAlert('وقع خطأ ملي كنا كنقراو البيانات: ' + esc(e && e.message ? e.message : e) + ' — عاود المحاولة من بعد شوية.', true);
+    }
+    return;
+  }
+  var rows = [];
+  snap.forEach(function(d){ var o = d.data(); o._id = d.id; rows.push(o); });
+  var approved = rows.filter(function(e){ return e.status === 'approved'; });
+  var pending = rows.filter(function(e){ return e.status === 'pending'; });
+  var rejected = rows.filter(function(e){ return e.status === 'rejected'; });
+
+  $('k-total').textContent = rows.length;
+  $('k-approved').textContent = approved.length;
+  $('k-pending').textContent = pending.length;
+  $('k-rejected').textContent = rejected.length;
+  $('k-revenue').textContent = (approved.length * PRICE).toLocaleString('fr-MA') + ' درهم';
+
+  // الدورات الأكثر مبيعاً: المفعّلة لكل دورة
+  var perCourse = Object.keys(COURSE_NAMES).map(function(cid){
+    return {
+      name: COURSE_NAMES[cid],
+      value: approved.filter(function(e){ return courseIdOf(e) === cid; }).length,
+      extra: '(من ' + rows.filter(function(e){ return courseIdOf(e) === cid; }).length + ' طلب)'
+    };
+  }).sort(function(a, b){ return b.value - a.value; });
+  $('course-bars').innerHTML = barsHtml(perCourse, '');
+
+  // التوزيع حسب طريقة الخلاص
+  var methodCounts = {};
+  rows.forEach(function(e){ var m = methodLabel(e.method); methodCounts[m] = (methodCounts[m] || 0) + 1; });
+  var perMethod = Object.keys(methodCounts).map(function(m){
+    return { name: m, value: methodCounts[m] };
+  }).sort(function(a, b){ return b.value - a.value; });
+  $('method-bars').innerHTML = perMethod.length ? barsHtml(perMethod, 'method')
+    : '<p class="note">ما كاينة حتى طريقة خلاص مسجلة بعد.</p>';
+
+  // آخر الطلبات
+  var latest = rows.slice().sort(function(a, b){ return timeOf(b) - timeOf(a); }).slice(0, 10);
+  $('latest-rows').innerHTML = latest.length ? latest.map(function(e){
+    return '<tr><td>' + esc(e.name || '—') + '</td><td>' + esc(courseLabel(e)) + '</td>' +
+      '<td><span class="badge ' + esc(e.status || '') + '">' + esc(statusLabel(e.status)) + '</span></td>' +
+      '<td>' + esc(dateLabel(e)) + '</td></tr>';
+  }).join('') : '<tr><td colspan="4" class="note">ما كاين حتى طلب مسجل بعد.</td></tr>';
+
+  if (!rows.length) {
+    showAlert('ما كاين حتى طلب التحاق مسجل في قاعدة البيانات بعد — الأرقام لتحت كلها صفر حيت ما كاينة بيانات، ماشي حيت وقع خطأ. ملي يبداو الطلبات غادي يبانو هنا مباشرة.', false);
+  } else {
+    showAlert('', false);
+  }
+  $('stats-body').style.display = '';
+}
+$('btn-login').addEventListener('click', async function(){
+  var email = $('email').value.trim(), pass = $('password').value;
+  if (!email || !pass) { $('login-msg').innerHTML = '<span class="err">دخل الإيميل وكلمة السر أولاً.</span>'; return; }
+  $('login-msg').innerHTML = 'جاري الدخول…';
+  try {
+    await auth.signInWithEmailAndPassword(email, pass);
+    $('login-msg').innerHTML = '';
+  } catch (e) {
+    $('login-msg').innerHTML = '<span class="err">ما قدرناش ندخلوك: تأكد من الإيميل وكلمة السر وعاود المحاولة.</span>';
+  }
+});
+$('password').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') $('btn-login').click(); });
+$('btn-logout').addEventListener('click', function(){ auth.signOut(); });
+$('btn-refresh').addEventListener('click', loadStats);
+auth.onAuthStateChanged(function(user){
+  if (!user) {
+    $('login-view').style.display = '';
+    $('stats-view').style.display = 'none';
+    return;
+  }
+  $('login-view').style.display = 'none';
+  $('stats-view').style.display = '';
+  $('who').textContent = 'دخلت بـ ' + user.email;
+  loadStats();
+});
+})();
+</script>
+</body>
+</html>
