@@ -54,8 +54,8 @@ input:focus,select:focus{outline:2px solid rgba(21,101,216,.35);border-color:#15
 .btn.wa{background:#25D366;color:#06280F}
 .method{width:100%;display:flex;gap:14px;align-items:center;background:#fff;border:2px solid #E2E8F0;border-radius:14px;padding:16px;margin:0 0 12px;cursor:pointer;font-family:inherit;text-align:start;color:#1B2A3A}
 .method.selected{border-color:#1565D8;box-shadow:0 0 0 2px rgba(21,101,216,.2)}
-.method .mlogo{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:6px 10px;width:118px;height:50px;flex-shrink:0;display:grid;place-items:center;font-weight:900;color:#003087}
-.method .mlogo img{max-height:36px;max-width:104px;width:auto;height:auto;object-fit:contain;display:block}
+.method .mlogo{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:2px 8px;height:58px;min-width:132px;flex-shrink:0;display:grid;place-items:center;font-weight:900;color:#003087}
+.method .mlogo img{height:50px;width:auto;max-width:170px;object-fit:contain;display:block}
 .method .mname{font-weight:900;font-size:1.05rem}
 .method .mdesc{color:#64748B;font-size:.92rem}
 .method .mtag{display:inline-block;background:#E8F1FD;color:#1565D8;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:900;margin-inline-start:6px}
@@ -76,7 +76,7 @@ input:focus,select:focus{outline:2px solid rgba(21,101,216,.35);border-color:#15
 .bank{border:1.5px solid #E2E8F0;border-radius:12px;margin:0 0 10px;overflow:hidden;background:#fff}
 .bank.selected{border-color:#16A34A;box-shadow:0 0 0 2px rgba(22,163,74,.18)}
 .bank-head{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:0;padding:12px 16px;font-family:inherit;font-weight:900;font-size:1rem;color:#1B2A3A;cursor:pointer;text-align:start}
-.bank-head img{max-height:34px;max-width:140px;width:auto;height:auto;object-fit:contain}
+.bank-head img{height:36px;width:auto;max-width:170px;object-fit:contain;background:#fff;border:1px solid #E2E8F0;border-radius:8px;padding:3px 8px}
 .bank-head .check{color:#16A34A;font-weight:900}
 .bank-head .chev{margin-inline-start:auto;color:#64748B}
 .bank-body{padding:4px 16px 14px}
@@ -167,13 +167,15 @@ input:focus,select:focus{outline:2px solid rgba(21,101,216,.35);border-color:#15
       <div class="rib-row"><span class="lbl">RIB</span><span class="val">230 780 4437427211001300 63</span><button class="copy-btn" type="button" data-copy="230780443742721100130063">نسخ RIB</button></div>
       <div class="rib-row"><span class="lbl">IBAN</span><span class="val">MA64 2307 8044 3742 7211 0013 0063</span><button class="copy-btn" type="button" data-copy="MA64230780443742721100130063">نسخ IBAN</button></div>
       <div class="rib-row"><span class="lbl">Code SWIFT</span><span class="val">CIHMMAMC</span><button class="copy-btn" type="button" data-copy="CIHMMAMC">نسخ</button></div>
-      <div class="rib-row"><span class="lbl">المبلغ</span><span class="val amount">499 درهم</span></div>
+      <div class="rib-row"><span class="lbl">الفاتورة باسم</span><b id="conf-name">—</b></div>
+    <div class="rib-row"><span class="lbl">بريد الحساب</span><b id="conf-email" dir="ltr">—</b></div>
+    <div class="rib-row"><span class="lbl">المبلغ</span><span class="val amount">499 درهم</span></div>
       <div class="qr-wrap"><img src="assets/banks/cih-qr.png" alt="QR ديال حساب CIH"><p>امسحه بتطبيق CIH البنكي</p></div>
       <p class="hint">سبب التحويل: مرجع الطلب اللي غادي يطلع ليك في التأكيد.</p>
     </div>
 
     <button type="button" class="method" data-method="transfer">
-      <span class="radio"></span><span class="mlogo">🏦</span>
+      <span class="radio"></span><span class="mlogo"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0B5FA5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 18h16"/><path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/><path d="M12 3 3 9h18l-9-6z"/></svg></span>
       <span><span class="mname">تحويل بنكي</span><br><span class="mdesc">من بنك آخر — التفعيل مباشرة بعد وصول التحويل والتأكد منه.</span></span>
     </button>
     <div class="instructions" id="ins-transfer" hidden>
@@ -210,7 +212,7 @@ input:focus,select:focus{outline:2px solid rgba(21,101,216,.35);border-color:#15
       <p class="hint">سبب التحويل: مرجع الطلب اللي غادي يطلع ليك في التأكيد.</p>
     </div>
 
-    <h2 style="margin-top:28px">معلومات الفوترة</h2>
+    <h2 style="margin-top:28px">معلومات الفوترة <span style="font-size:.85rem;color:#64748B">(اختيارية)</span></h2><p class="hint">إلا ما عمرتيهاش، غادي تطلع معلومات الحساب ديالك اللي تسجلتي بيها في الفاتورة.</p>
     <div class="grid2">
       <div><label for="bill-type">النوع</label>
       <select id="bill-type"><option value="person">فرد</option><option value="company">شركة</option></select></div>
@@ -239,6 +241,8 @@ input:focus,select:focus{outline:2px solid rgba(21,101,216,.35);border-color:#15
     <div class="ref" id="order-ref">—</div>
     <div class="rib-row"><span class="lbl">الدورة</span><b id="conf-course">—</b></div>
     <div class="rib-row"><span class="lbl">طريقة الخلاص</span><b id="conf-method">—</b></div>
+    <div class="rib-row"><span class="lbl">الفاتورة باسم</span><b id="conf-name">—</b></div>
+    <div class="rib-row"><span class="lbl">بريد الحساب</span><b id="conf-email" dir="ltr">—</b></div>
     <div class="rib-row"><span class="lbl">المبلغ</span><span class="val amount">499 درهم</span></div>
     <a class="btn wa" id="wa-btn" href="https://wa.me/212664651301" target="_blank" rel="noopener">صيفط الإيصال عبر واتساب ←</a>
     <p class="hint" style="text-align:center">من CIH التفعيل ف الحين بعد التأكد، ومن بنك آخر مباشرة بعد وصول التحويل.</p>
@@ -349,13 +353,16 @@ $('promo-btn').addEventListener('click',function(){
 });
 $('confirm-btn').addEventListener('click',function(){
  if(!state.method){alert('اختار طريقة الخلاص أولاً');return;}
- if(!$('bill-name').value.trim()){alert('دخل الاسم الكامل في معلومات الفوترة');return;}
  if(!$('terms').checked){alert('وافق على الشروط أولاً');return;}
  var ref='ZM-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
  $('order-ref').textContent=ref;
  $('conf-course').textContent=COURSES[state.course].name;
  $('conf-method').textContent=METHODS[state.method];
- var msg='سلام، أكدت طلب دورة '+COURSES[state.course].short+' (499 درهم) عبر '+METHODS[state.method]+'، مرجع الطلب '+ref+'، وهاهي صورة الإيصال.';
+ var email=$('email').value.trim();
+ var billName=$('bill-name').value.trim()||email.split('@')[0];
+ $('conf-name').textContent=billName;
+ $('conf-email').textContent=email;
+ var msg='سلام، أنا '+billName+' ('+email+')، أكدت طلب دورة '+COURSES[state.course].short+' (499 درهم) عبر '+METHODS[state.method]+'، مرجع الطلب '+ref+'، وهاهي صورة الإيصال.';
  $('wa-btn').href='https://wa.me/212664651301?text='+encodeURIComponent(msg);
  gotoStep(4);
 });
